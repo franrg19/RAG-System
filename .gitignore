@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+*.log
+backups/
+# Lo genera una extensión de VS Code
+.github/modernize/

@@ -1,0 +1,8 @@
+[
+  {"archivo": "normas_recepcion.md", "titulo": "Normas generales de recepción", "especialidad": null, "categoria": "normas_internas", "fecha": "2026-10-05"},
+  {"archivo": "preparacion_pruebas.docx", "titulo": "Preparación de pruebas", "especialidad": null, "categoria": "preparacion_pruebas", "fecha": "2026-09-15"},
+  {"archivo": "dermatologia_tarifas.md", "titulo": "Tarifas y aseguradoras de Dermatología", "especialidad": "Dermatología", "categoria": "tarifas", "fecha": "2026-11-02"},
+  {"archivo": "dermatologia_agenda.docx", "titulo": "Agenda y citas de Dermatología", "especialidad": "Dermatología", "categoria": "horarios_agenda", "fecha": "2026-11-10"},
+  {"archivo": "traumatologia_tarifas.pdf", "titulo": "Tarifas y aseguradoras de Traumatología", "especialidad": "Traumatología", "categoria": "tarifas", "fecha": "2026-10-20"},
+  {"archivo": "traumatologia_agenda.txt", "titulo": "Agenda y citas de Traumatología", "especialidad": "Traumatología", "categoria": "horarios_agenda", "fecha": "2026-11-18"}
+]

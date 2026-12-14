@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* Paleta aprobada en docs/maqueta/chat.html */
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  --color-principal: #1b6699;
+  --color-principal-oscuro: #124a73;
+  --color-principal-suave: #e6f2fa;
+  --color-tinta: #1d2a35;
+  --color-tinta-suave: #4f5d6a;
+  --color-borde: #d7e1e9;
+  --color-borde-control: #7b8a98;
+  --color-fondo: #f5f8fb;
+
+  /* Solo para estados */
+  --color-exito: #1c7443;
+  --color-aviso: #7a4a00;
+  --color-aviso-borde: #e0a526;
+  --color-aviso-suave: #fff5dc;
+  --color-error: #b3261e;
+
+  --animate-pensar: pensar 1.1s infinite;
+  @keyframes pensar {
+    0%,
+    70%,
+    100% {
+      opacity: 0.25;
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+
+  --shadow-tarjeta: 0 1px 2px rgb(20 45 70 / 0.05), 0 6px 20px rgb(20 45 70 / 0.07);
+}
+
+@layer base {
+  body {
+    @apply bg-fondo text-[17px] leading-[1.55] text-tinta;
+  }
+  ::selection {
+    background: #c3e0f2;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-principal);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
