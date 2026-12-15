@@ -92,13 +92,9 @@ function PantallaConSesion() {
   }
   if (enPanel) return <Panel {...comunes} alAbrirChat={() => setEnPanel(false)} />
   return (
-    <Chat {...comunes}>
-      {esAdmin && (
-        <Boton estilo="liso" onClick={() => setEnPanel(true)} aria-label="Panel de administración" className="px-2.5 sm:px-4">
-          <LayoutDashboard size={20} aria-hidden />
-          <span className="hidden sm:inline">Panel</span>
-        </Boton>
-      )}
-    </Chat>
+    <Chat
+      {...comunes}
+      enlaces={esAdmin ? [{ texto: 'Panel de administración', Icono: LayoutDashboard, alPulsar: () => setEnPanel(true) }] : []}
+    />
   )
 }

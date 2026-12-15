@@ -1,8 +1,8 @@
 import { ArrowRight, Plus, ShieldCheck } from 'lucide-react'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { ErrorApi, type Especialidad, type Respuesta } from '../api'
 import { Boton } from '../components/Boton'
-import { Cabecera } from '../components/Cabecera'
+import { Cabecera, type Enlace } from '../components/Cabecera'
 import { Mensaje } from '../components/Mensaje'
 import { SelectorEspecialidad } from '../components/SelectorEspecialidad'
 import { TarjetaRespuesta } from '../components/TarjetaRespuesta'
@@ -31,11 +31,11 @@ interface Turno {
 interface Props {
   aviso: string
   alCambiarPassword: () => void
-  /** Botones propios del rol, como volver al panel. */
-  children?: ReactNode
+  /** Pantallas propias del rol, como el panel. */
+  enlaces?: Enlace[]
 }
 
-export function Chat({ aviso, alCambiarPassword, children }: Props) {
+export function Chat({ aviso, alCambiarPassword, enlaces }: Props) {
   const { pedir } = useSesion()
   const [especialidades, setEspecialidades] = useState<Especialidad[]>([])
   const [errorEspecialidades, setErrorEspecialidades] = useState('')
@@ -130,13 +130,16 @@ export function Chat({ aviso, alCambiarPassword, children }: Props) {
 
   return (
     <div className="flex h-dvh flex-col">
-      <Cabecera alCambiarPassword={alCambiarPassword}>
-        {children}
-        <Boton estilo="borde" onClick={nuevaConsulta} aria-label="Nueva consulta" className="px-2.5 sm:px-4">
-          <Plus size={20} aria-hidden />
-          <span className="hidden sm:inline">Nueva consulta</span>
-        </Boton>
-      </Cabecera>
+      <Cabecera
+        alCambiarPassword={alCambiarPassword}
+        enlaces={enlaces}
+        principal={
+          <Boton estilo="borde" onClick={nuevaConsulta} aria-label="Nueva consulta" className="px-2.5 sm:px-4">
+            <Plus size={20} aria-hidden />
+            <span className="hidden sm:inline">Nueva consulta</span>
+          </Boton>
+        }
+      />
 
       <main ref={zona} className="relative min-h-0 flex-1 overflow-y-auto motion-safe:scroll-smooth">
         <div className="mx-auto w-full max-w-[820px] px-4 sm:px-6">

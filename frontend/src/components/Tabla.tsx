@@ -56,35 +56,59 @@ export function Tabla<T extends { id: number }>({ columnas, filas, error, alRein
         </label>
         {filtros}
       </div>
-      <div className="relative overflow-x-auto rounded-2xl bg-white shadow-tarjeta">
-        <table className="w-full text-left text-base tabular-nums">
-          <thead>
-            <tr className="border-b border-borde text-sm text-tinta-suave">
-              {columnas.map((c) => (
-                <th key={c.titulo} scope="col" className={`px-4 py-3 font-semibold whitespace-nowrap ${c.className ?? ''}`}>
-                  {c.titulo}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {visibles?.map((fila) => (
-              <tr key={fila.id} className="border-b border-borde last:border-0">
-                {columnas.map((c) => (
-                  <td key={c.titulo} className={`px-4 py-3 align-top ${c.className ?? ''}`}>
-                    {c.celda(fila)}
-                  </td>
-                ))}
-              </tr>
+      {visibles?.length ? (
+        <>
+          {/* Móvil: una tarjeta por fila. La primera columna hace de título */}
+          <ul className="grid gap-3 md:hidden">
+            {visibles.map((fila) => (
+              <li key={fila.id} className="rounded-2xl bg-white p-4 shadow-tarjeta [overflow-wrap:anywhere]">
+                {columnas[0].celda(fila)}
+                <dl className="mt-3 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 border-t border-borde pt-3">
+                  {columnas.slice(1).map((c) => {
+                    const valor = c.celda(fila)
+                    // Una celda vacía, como las acciones sobre uno mismo, no necesita su etiqueta
+                    if (valor === null || valor === undefined || valor === false || valor === '') return null
+                    return (
+                      <div key={c.titulo} className="contents">
+                        <dt className="text-sm text-tinta-suave">{c.titulo}</dt>
+                        <dd className="min-w-0">{valor}</dd>
+                      </div>
+                    )
+                  })}
+                </dl>
+              </li>
             ))}
-          </tbody>
-        </table>
-        {!visibles?.length && (
-          <p className="px-4 py-8 text-tinta-suave" role="status">
-            {!filas ? 'Cargando…' : filas.length && busqueda ? `No hay resultados para «${busqueda}».` : vacio}
-          </p>
-        )}
-      </div>
+          </ul>
+          <div className="relative hidden overflow-x-auto rounded-2xl bg-white shadow-tarjeta md:block">
+            <table className="w-full text-left text-base tabular-nums">
+              <thead>
+                <tr className="border-b border-borde text-sm text-tinta-suave">
+                  {columnas.map((c) => (
+                    <th key={c.titulo} scope="col" className={`px-4 py-3 font-semibold whitespace-nowrap ${c.className ?? ''}`}>
+                      {c.titulo}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {visibles.map((fila) => (
+                  <tr key={fila.id} className="border-b border-borde last:border-0">
+                    {columnas.map((c) => (
+                      <td key={c.titulo} className={`px-4 py-3 align-top ${c.className ?? ''}`}>
+                        {c.celda(fila)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : (
+        <p className="rounded-2xl bg-white px-4 py-8 text-tinta-suave shadow-tarjeta" role="status">
+          {!filas ? 'Cargando…' : filas.length && busqueda ? `No hay resultados para «${busqueda}».` : vacio}
+        </p>
+      )}
     </div>
   )
 }
