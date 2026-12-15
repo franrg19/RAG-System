@@ -89,8 +89,9 @@ export interface PreguntaSinRespuesta {
   ultima_vez: string
 }
 
-export interface RespuestaNoUtil {
+export interface Valoracion {
   id: number
+  valor: 1 | -1
   pregunta: string
   respuesta: string
   especialidad: string | null

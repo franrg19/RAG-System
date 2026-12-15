@@ -219,7 +219,10 @@ def test_preguntas_sin_respuesta_y_votos_negativos(admin, db, derma):
         ("¿hay aparcamiento?", "Dermatología", 1),
     }
     votos = admin.get("/api/admin/feedback").json()
-    assert [(v["pregunta"], v["usuario"]) for v in votos] == [("¿Precio?", "usuario.admin")]
+    assert {(v["pregunta"], v["valor"], v["usuario"]) for v in votos} == {
+        ("¿Precio?", -1, "usuario.admin"),
+        ("¿Horario?", 1, "usuario.admin"),
+    }
 
 
 def test_recepcion_no_entra_en_ninguna_ruta_de_administracion(entrar):

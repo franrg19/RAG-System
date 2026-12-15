@@ -1,6 +1,7 @@
 """Lo que el administrador revisa para mejorar los documentos."""
 
 from datetime import datetime
+from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel
@@ -24,8 +25,9 @@ class PreguntaSinRespuesta(BaseModel):
     ultima_vez: datetime
 
 
-class RespuestaNoUtil(BaseModel):
+class Valoracion(BaseModel):
     id: int
+    valor: Literal[1, -1]
     pregunta: str
     respuesta: str
     especialidad: str | None
@@ -55,19 +57,19 @@ def preguntas_sin_respuesta(db: SesionDB, _: Admin) -> list[PreguntaSinRespuesta
 
 
 @router.get("/feedback")
-def respuestas_no_utiles(db: SesionDB, _: Admin) -> list[RespuestaNoUtil]:
+def valoraciones(db: SesionDB, _: Admin) -> list[Valoracion]:
     filas = db.execute(
-        select(Consulta, Especialidad.nombre, Usuario.usuario)
+        select(Consulta, Feedback.valor, Especialidad.nombre, Usuario.usuario)
         .join(Feedback, Feedback.consulta_id == Consulta.id)
         .join(Usuario, Usuario.id == Consulta.usuario_id)
         .outerjoin(Especialidad, Especialidad.id == Consulta.especialidad_id)
-        .where(Feedback.valor == -1)
-        .order_by(Consulta.creada_en.desc())
+        .order_by(Feedback.creado_en.desc())
         .limit(MAXIMO)
     )
     return [
-        RespuestaNoUtil(
+        Valoracion(
             id=c.id,
+            valor=valor,
             pregunta=c.pregunta,
             respuesta=c.respuesta,
             especialidad=especialidad,
@@ -75,5 +77,5 @@ def respuestas_no_utiles(db: SesionDB, _: Admin) -> list[RespuestaNoUtil]:
             usuario=usuario,
             fecha=c.creada_en,
         )
-        for c, especialidad, usuario in filas
+        for c, valor, especialidad, usuario in filas
     ]
