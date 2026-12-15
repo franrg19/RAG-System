@@ -1,18 +1,24 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
 
-/* Paleta aprobada en docs/maqueta/chat.html */
+/* Paleta sacada del logo de BusinessAI (public/business-ai.png) */
 @theme {
   --font-sans: 'Inter Variable', system-ui, sans-serif;
 
-  --color-principal: #1b6699;
-  --color-principal-oscuro: #124a73;
-  --color-principal-suave: #e6f2fa;
-  --color-tinta: #1d2a35;
-  --color-tinta-suave: #4f5d6a;
-  --color-borde: #d7e1e9;
+  --color-principal: #0a7a70;
+  --color-principal-oscuro: #075e57;
+  --color-principal-activo: #05463f;
+  --color-principal-suave: #e2f5f2;
+  --color-tinta: #0b1528;
+  --color-tinta-suave: #4a5769;
+  --color-borde: #d6e0e6;
   --color-borde-control: #7b8a98;
-  --color-fondo: #f5f8fb;
+  --color-fondo: #f4f7f9;
+
+  /* Cabecera: el azul noche del fondo del logo y su verde */
+  --color-marca: #00071b;
+  --color-marca-texto: #c9d4e3;
+  --color-acento: #2defa2;
 
   /* Solo para estados */
   --color-exito: #1c7443;
@@ -33,7 +39,7 @@
     }
   }
 
-  --shadow-tarjeta: 0 1px 2px rgb(20 45 70 / 0.05), 0 6px 20px rgb(20 45 70 / 0.07);
+  --shadow-tarjeta: 0 1px 2px rgb(2 11 29 / 0.05), 0 6px 20px rgb(2 11 29 / 0.08);
 }
 
 @layer base {
@@ -41,7 +47,7 @@
     @apply bg-fondo text-[17px] leading-[1.55] text-tinta;
   }
   ::selection {
-    background: #c3e0f2;
+    background: #bfeee5;
   }
   button:not(:disabled) {
     cursor: pointer;

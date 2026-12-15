@@ -134,7 +134,7 @@ export function Chat({ aviso, alCambiarPassword, enlaces }: Props) {
         alCambiarPassword={alCambiarPassword}
         enlaces={enlaces}
         principal={
-          <Boton estilo="borde" onClick={nuevaConsulta} aria-label="Nueva consulta" className="px-2.5 sm:px-4">
+          <Boton estilo="marca" onClick={nuevaConsulta} aria-label="Nueva consulta" className="px-2.5 sm:px-4">
             <Plus size={20} aria-hidden />
             <span className="hidden sm:inline">Nueva consulta</span>
           </Boton>

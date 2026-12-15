@@ -76,27 +76,27 @@ export function Cabecera({ principal, enlaces = [], secciones = [], alCambiarPas
   )
 
   return (
-    <header className="relative z-30 border-b border-borde bg-white">
+    <header className="relative z-30 bg-marca text-white [&_:focus-visible]:outline-acento">
       <div className="flex min-h-17 items-center gap-2 px-3 py-1.5 sm:px-6">
-        <Logo className="h-11 w-auto sm:h-14" />
+        <Logo className="h-12 w-auto sm:h-14" />
         <div className="flex-1" />
 
         {/* Pantallas grandes: todo a la vista */}
         <div className="hidden items-center gap-2 lg:flex">
           {enlaces.map(({ texto, Icono, alPulsar }) => (
-            <Boton key={texto} estilo="borde" onClick={alPulsar}>
+            <Boton key={texto} estilo="marca" onClick={alPulsar}>
               <Icono size={20} aria-hidden />
               {texto}
             </Boton>
           ))}
-          <span className="max-w-48 truncate px-2 text-[15px] text-tinta-suave">{sesion?.usuario}</span>
+          <span className="max-w-48 truncate px-2 text-[15px] text-marca-texto">{sesion?.usuario}</span>
           {alCambiarPassword && (
-            <Boton estilo="liso" onClick={alCambiarPassword}>
+            <Boton estilo="marcaLiso" onClick={alCambiarPassword}>
               <KeyRound size={20} aria-hidden />
               Cambiar contraseña
             </Boton>
           )}
-          <Boton estilo="liso" onClick={cerrarSesion} className="whitespace-nowrap">
+          <Boton estilo="marcaLiso" onClick={cerrarSesion} className="whitespace-nowrap">
             <LogOut size={20} aria-hidden />
             Cerrar sesión
           </Boton>
@@ -107,7 +107,7 @@ export function Cabecera({ principal, enlaces = [], secciones = [], alCambiarPas
         {/* Móvil y tableta: menú desplegable */}
         <Boton
           ref={boton}
-          estilo="liso"
+          estilo="marcaLiso"
           onClick={() => setAbierto(!abierto)}
           aria-expanded={abierto}
           aria-controls={idMenu}
@@ -124,7 +124,7 @@ export function Cabecera({ principal, enlaces = [], secciones = [], alCambiarPas
           <nav
             id={idMenu}
             aria-label="Menú"
-            className="absolute inset-x-0 top-full z-20 max-h-[calc(100dvh-68px)] overflow-y-auto border-b border-borde bg-white px-3 pt-2 pb-4 shadow-tarjeta lg:hidden"
+            className="absolute inset-x-0 top-full z-20 max-h-[calc(100dvh-68px)] overflow-y-auto border-b border-borde bg-white px-3 pt-2 pb-4 text-tinta shadow-tarjeta lg:hidden"
           >
             {secciones.length > 0 && <ul className="grid gap-1 border-b border-borde pb-2">{secciones.map(item)}</ul>}
             {enlaces.length > 0 && <ul className="grid gap-1 border-b border-borde py-2">{enlaces.map(item)}</ul>}
@@ -140,7 +140,7 @@ export function Cabecera({ principal, enlaces = [], secciones = [], alCambiarPas
       )}
 
       {error && (
-        <div className="border-t border-borde px-6 py-2">
+        <div className="bg-white px-6 py-2 text-tinta">
           <Mensaje tipo="error">{error}</Mensaje>
         </div>
       )}
